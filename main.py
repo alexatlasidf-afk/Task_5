@@ -90,26 +90,48 @@ class HeatTransfer(QWidget):
     def show_about(self):
         show_about(self)
 
-    def create_properties(self):
+    def create_properties(self,body_id: float=0.0):
         layout = QFormLayout()
         layout.setHorizontalSpacing(12)
         layout.setVerticalSpacing(8)
 
-        for text in ("Temp.", "Mass", "Spec.Heat"):
+        if not hasattr(self, "body_inputs"):
+            self.body_inputs = {}
+        self.body_inputs[body_id] = {}
+
+        fields = [
+        ("temp", "Temp.", " °C", True, 1, 200.0),
+        ("mass", "Mass", " kg", False, 2, 10.0),
+        ("h_cap", "H. Cap.", " J/kg°C", False, 2, 0.4),
+        ]
+
+        for key, text, suffix, is_read_only, decimals, default_val in fields:
             label = QLabel(text)
+            label.setStyleSheet("font-size: 15px; font-weight: bold;")
 
             spinbox = QDoubleSpinBox()
             spinbox.setButtonSymbols(QDoubleSpinBox.ButtonSymbols.NoButtons)
-            spinbox.setRange(0, 1000000)
-            spinbox.setDecimals(3)
-            if text == "Temp.":
-                spinbox.setReadOnly(True)
-                spinbox.setObjectName("temperatureSpinBox")
+            spinbox.setRange(0,1000)
+            spinbox.setDecimals(decimals)
+            spinbox.setSuffix(suffix)
+            spinbox.setReadOnly(is_read_only)
+            spinbox.setObjectName(f"body_{body_id}_{key}_spinbox")
+
+            if is_read_only:
+                spinbox.setStyleSheet("""
+                    QDoubleSpinBox:read-only {
+                        background-color: #e6e6e6;
+                        color: #333333;
+                    }
+                """)
+
+            self.body_inputs[body_id][key] = spinbox
             layout.addRow(label, spinbox)
+
 
         return layout
 
-
+        
 if __name__ == "__main__":
     app = QApplication([])
     window = HeatTransfer()

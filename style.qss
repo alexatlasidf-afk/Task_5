@@ -103,9 +103,9 @@ QPushButton#graphsButton {
     max-width: 104px;
     min-height: 36px;
     max-height: 36px;
-    background-color: #252b34;
+    background-color: #de5223;
     color: #f0f2f5;
-    border: 1px solid #505866;
+    border: 1px solid #ffffff;
     border-radius: 7px;
     font-size: 13px;
     font-weight: bold;
