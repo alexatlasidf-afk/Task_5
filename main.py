@@ -33,30 +33,36 @@ class HeatTransfer(QWidget):
         blocks_layout.setContentsMargins(0, 0, 0, 0)
         blocks_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        left_body = QLabel()
-        right_body = QLabel()
-        tube = QLabel()
-        left_slider = QSlider(Qt.Orientation.Vertical)
-        right_slider = QSlider(Qt.Orientation.Vertical)
+        self.left_body = QLabel()
+        self.right_body = QLabel()
+        self.tube = QLabel()
+        self.left_slider = QSlider(Qt.Orientation.Vertical)
+        self.right_slider = QSlider(Qt.Orientation.Vertical)
 
-        left_body.setObjectName("leftBody")
-        right_body.setObjectName("rightBody")
-        tube.setObjectName("tube")
-        left_slider.setObjectName("leftSlider")
-        right_slider.setObjectName("rightSlider")
+        self.left_body.setObjectName("leftBody")
+        self.right_body.setObjectName("rightBody")
+        self.tube.setObjectName("tube")
+        self.left_slider.setObjectName("leftSlider")
+        self.right_slider.setObjectName("rightSlider")
 
-        blocks_layout.addWidget(left_slider)
-        blocks_layout.addWidget(left_body)
-        blocks_layout.addWidget(tube)
-        blocks_layout.addWidget(right_body)
-        blocks_layout.addWidget(right_slider)
+
+        self.left_slider.setRange(0,2000)
+        self.right_slider.setRange(0,2000)
+        self.left_slider.setSingleStep(1)
+        self.right_slider.setSingleStep(1)
+
+        blocks_layout.addWidget(self.left_slider)
+        blocks_layout.addWidget(self.left_body)
+        blocks_layout.addWidget(self.tube)
+        blocks_layout.addWidget(self.right_body)
+        blocks_layout.addWidget(self.right_slider)
 
         main_layout.addLayout(blocks_layout)
 
         properties_layout = QHBoxLayout()
         properties_layout.setSpacing(20)
 
-        left_properties = self.create_properties()
+        left_properties = self.create_properties(1)
 
         action_layout = QVBoxLayout()
         action_layout.setSpacing(10)
@@ -72,7 +78,7 @@ class HeatTransfer(QWidget):
         action_layout.addWidget(graphs_button)
         action_layout.addStretch()
 
-        right_properties = self.create_properties()
+        right_properties = self.create_properties(2)
 
         properties_layout.addLayout(left_properties)
         properties_layout.addLayout(action_layout)
@@ -86,6 +92,11 @@ class HeatTransfer(QWidget):
         about_button.clicked.connect(self.show_about)
         footer_layout.addWidget(about_button)
         main_layout.addLayout(footer_layout)
+
+        self.left_slider.valueChanged.connect(self.left_temperature_changed)
+        self.right_slider.valueChanged.connect(self.right_temperature_changed)
+        self.left_temperature_changed()
+        self.right_temperature_changed()
 
     def show_about(self):
         show_about(self)
@@ -128,8 +139,28 @@ class HeatTransfer(QWidget):
             self.body_inputs[body_id][key] = spinbox
             layout.addRow(label, spinbox)
 
-
         return layout
+
+    def left_temperature_changed(self):
+        temp = self.left_slider.value() /10
+        self.body_inputs[1]["temp"].setValue(temp)
+        red_value = int((temp/200)*255)
+        self.left_body.setStyleSheet(f"background-color: rgb({red_value},0,0);")
+
+    def right_temperature_changed(self):
+        temp = self.right_slider.value() /10
+        self.body_inputs[2]["temp"].setValue(temp)
+        red_value = int((temp/200)*255)
+        self.right_body.setStyleSheet(f"background-color: rgb({red_value},0,0);")
+             
+    def start_stop_button(self):
+            
+            pass
+
+    def timer(self):
+            pass
+ 
+
 
         
 if __name__ == "__main__":
