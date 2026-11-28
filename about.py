@@ -14,10 +14,11 @@ class AboutDialog(QDialog):
         self.setStyleSheet(
             """
             QDialog {
-                background-color: #f7f8fa;
+                background-color: #171a21;
+                border: 1px solid #303640;
             }
             QLabel {
-                color: #373b44;
+                color: #e7eaf0;
                 background: transparent;
             }
             QLabel:first {
@@ -27,13 +28,13 @@ class AboutDialog(QDialog):
             QDialogButtonBox QPushButton {
                 min-width: 72px;
                 min-height: 28px;
-                background-color: #ffffff;
-                color: #373b44;
-                border: 1px solid #b8bcc6;
+                background-color: #252b34;
+                color: #e7eaf0;
+                border: 1px solid #505866;
                 border-radius: 6px;
             }
             QDialogButtonBox QPushButton:hover {
-                background-color: #eceef3;
+                background-color: #343b46;
             }
             """
         )

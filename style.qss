@@ -1,95 +1,123 @@
 QWidget#heatTransfer {
-    background-color: #f7f8fa;
+    background-color: #171a21;
+    border: 1px solid #303640;
 }
 
 QSlider {
     min-width: 22px;
     max-width: 22px;
-    min-height: 124px;
-    max-height: 124px;
-    margin: 0 6px;
+    min-height: 138px;
+    max-height: 138px;
+    margin: 0 8px;
 }
 
 QSlider::groove:vertical {
-    width: 5px;
-    background: #d1d5db;
-    border-radius: 2px;
+    width: 6px;
+    background: #343b46;
+    border: 1px solid #464e5b;
+    border-radius: 3px;
 }
 
 QSlider::handle:vertical {
-    height: 16px;
+    height: 18px;
     margin: 0 -5px;
-    background: #6366cc;
-    border: 1px solid #4f46a5;
-    border-radius: 8px;
+    background: #c8a56a;
+    border: 1px solid #e1c18c;
+    border-radius: 9px;
 }
 
 QLabel#leftBody,
 QLabel#rightBody {
-    min-width: 160px;
-    max-width: 160px;
-    min-height: 124px;
-    max-height: 124px;
+    min-width: 175px;
+    max-width: 175px;
+    min-height: 138px;
+    max-height: 138px;
     background-color: qlineargradient(
         x1:0, y1:0, x2:0, y2:1,
-        stop:0 #edb96f,
-        stop:1 #c98f46
+        stop:0 #d7ad72,
+        stop:1 #8f6340
     );
-    border: 2px solid #a66f38;
-    border-radius: 10px;
+    border: 2px solid #5a4a3d;
+    border-radius: 12px;
 }
 
 QLabel#tube {
-    min-width: 70px;
-    max-width: 70px;
-    min-height: 22px;
-    max-height: 22px;
-    background-color: #555b68;
-    border-top: 2px solid #3f4450;
-    border-bottom: 2px solid #3f4450;
+    min-width: 86px;
+    max-width: 86px;
+    min-height: 24px;
+    max-height: 24px;
+    background-color: #626b78;
+    border-top: 2px solid #7c8795;
+    border-bottom: 2px solid #414854;
     border-left: none;
     border-right: none;
 }
 
 QLabel {
-    color: #1f1f1f;
-    font-size: 12px;
+    color: #e7eaf0;
+    font-size: 13px;
 }
 
 QDoubleSpinBox {
-    min-width: 135px;
-    max-width: 135px;
-    height: 26px;
-    padding: 2px 6px;
-    background-color: #ffffff;
-    border: 1px solid #8a8a8a;
-    border-radius: 3px;
+    min-width: 145px;
+    max-width: 145px;
+    height: 30px;
+    padding: 3px 8px;
+    background-color: #20252e;
+    color: #f1f3f6;
+    border: 1px solid #4a5260;
+    border-radius: 5px;
 }
 
 QDoubleSpinBox#temperatureSpinBox,
 QDoubleSpinBox#temperatureSpinBox:read-only {
-    background-color: #ffffff;
-    color: #1f1f1f;
-    border: 1px solid #8a8a8a;
+    background-color: #262c36;
+    color: #bfc6d2;
+    border: 1px solid #505866;
 }
 
 QPushButton#aboutButton {
-    min-width: 72px;
-    max-width: 72px;
-    min-height: 28px;
-    max-height: 28px;
-    background-color: #ffffff;
-    color: #373b44;
-    border: 1px solid #b8bcc6;
+    min-width: 78px;
+    max-width: 78px;
+    min-height: 30px;
+    max-height: 30px;
+    background-color: #252b34;
+    color: #e7eaf0;
+    border: 1px solid #505866;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 QPushButton#aboutButton:hover {
-    background-color: #eceef3;
-    border-color: #8d929d;
+    background-color: #343b46;
+    border-color: #788294;
 }
 
 QPushButton#aboutButton:pressed {
-    background-color: #dddfe5;
+    background-color: #1d222a;
+}
+
+QPushButton#startButton,
+QPushButton#graphsButton {
+    min-width: 104px;
+    max-width: 104px;
+    min-height: 36px;
+    max-height: 36px;
+    background-color: #252b34;
+    color: #f0f2f5;
+    border: 1px solid #505866;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#startButton:hover,
+QPushButton#graphsButton:hover {
+    background-color: #343b46;
+    border-color: #788294;
+}
+
+QPushButton#startButton:pressed,
+QPushButton#graphsButton:pressed {
+    background-color: #1d222a;
 }
