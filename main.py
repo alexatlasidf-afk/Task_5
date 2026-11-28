@@ -4,44 +4,52 @@ from PySide6.QtWidgets import (
     QFormLayout,
     QHBoxLayout,
     QLabel,
+    QSlider,
     QVBoxLayout,
     QWidget,
+    QPushButton,
 )
-
+from PySide6.QtCore import Qt
+from pathlib import Path
+from about import show_about
 
 class HeatTransfer(QWidget):
 
     def __init__(self):
         super().__init__()
+        self.setObjectName("heatTransfer")
         self.setWindowTitle("HeatTransfer")
-        self.setFixedSize(620, 360)
+        self.setFixedSize(660, 390)
+
+        qss_path = Path(__file__).with_name("style.qss")
+        self.setStyleSheet(qss_path.read_text(encoding="utf-8"))
 
         main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(40, 35, 40, 25)
-        main_layout.setSpacing(20)
+        main_layout.setContentsMargins(35, 30, 35, 20)
+        main_layout.setSpacing(16)
 
         blocks_layout = QHBoxLayout()
         blocks_layout.setSpacing(0)
+        blocks_layout.setContentsMargins(0, 0, 0, 0)
+        blocks_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         left_body = QLabel()
         right_body = QLabel()
         tube = QLabel()
+        left_slider = QSlider(Qt.Orientation.Vertical)
+        right_slider = QSlider(Qt.Orientation.Vertical)
 
-        body_style = (
-            "background-color: #c98f46;"
-            "border: 2px solid #6d4c2a;"
-            "border-radius: 8px;"
-        )
-        for body in (left_body, right_body):
-            body.setFixedSize(170, 120)
-            body.setStyleSheet(body_style)
+        left_body.setObjectName("leftBody")
+        right_body.setObjectName("rightBody")
+        tube.setObjectName("tube")
+        left_slider.setObjectName("leftSlider")
+        right_slider.setObjectName("rightSlider")
 
-        tube.setFixedSize(100, 18)
-        tube.setStyleSheet("background-color: black;")
-
+        blocks_layout.addWidget(left_slider)
         blocks_layout.addWidget(left_body)
         blocks_layout.addWidget(tube)
         blocks_layout.addWidget(right_body)
+        blocks_layout.addWidget(right_slider)
 
         main_layout.addLayout(blocks_layout)
 
@@ -55,6 +63,17 @@ class HeatTransfer(QWidget):
         properties_layout.addLayout(right_properties)
         main_layout.addLayout(properties_layout)
 
+        footer_layout = QHBoxLayout()
+        footer_layout.addStretch()
+        about_button = QPushButton("About")
+        about_button.setObjectName("aboutButton")
+        about_button.clicked.connect(self.show_about)
+        footer_layout.addWidget(about_button)
+        main_layout.addLayout(footer_layout)
+
+    def show_about(self):
+        show_about(self)
+
     def create_properties(self):
         layout = QFormLayout()
         layout.setLabelAlignment(
@@ -65,14 +84,14 @@ class HeatTransfer(QWidget):
 
         for text in ("Temp.", "Mass", "Spec.Heat"):
             label = QLabel(text)
-            label.setStyleSheet("color: black;")
 
             spinbox = QDoubleSpinBox()
             spinbox.setButtonSymbols(QDoubleSpinBox.ButtonSymbols.NoButtons)
-            spinbox.setRange(-1000000.0, 1000000.0)
+            spinbox.setRange(0, 1000000)
             spinbox.setDecimals(3)
-            spinbox.setFixedWidth(135)
-
+            if text == "Temp.":
+                spinbox.setReadOnly(True)
+                spinbox.setObjectName("temperatureSpinBox")
             layout.addRow(label, spinbox)
 
         return layout
