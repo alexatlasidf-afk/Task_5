@@ -32,11 +32,6 @@ QLabel#rightBody {
     max-width: 175px;
     min-height: 138px;
     max-height: 138px;
-    background-color: qlineargradient(
-        x1:0, y1:0, x2:0, y2:1,
-        stop:0 #d7ad72,
-        stop:1 #8f6340
-    );
     border: 2px solid #5a4a3d;
     border-radius: 12px;
 }
@@ -61,18 +56,17 @@ QLabel {
 QDoubleSpinBox {
     min-width: 145px;
     max-width: 145px;
-    height: 30px;
-    padding: 3px 8px;
-    background-color: #20252e;
+    min-height: 28px;
+    padding: 2px 6px;
+    background-color: #2b303b;
     color: #f1f3f6;
     border: 1px solid #4a5260;
     border-radius: 5px;
 }
 
-QDoubleSpinBox#temperatureSpinBox,
-QDoubleSpinBox#temperatureSpinBox:read-only {
-    background-color: #262c36;
-    color: #bfc6d2;
+QDoubleSpinBox:read-only {
+    background-color:  #ffffff;
+    color: #111111;
     border: 1px solid #505866;
 }
 
@@ -120,4 +114,12 @@ QPushButton#graphsButton:hover {
 QPushButton#startButton:pressed,
 QPushButton#graphsButton:pressed {
     background-color: #1d222a;
+}
+QDoubleSpinBox::up-button,
+QDoubleSpinBox::down-button {
+    subcontrol-origin: border;
+    width: 0px;
+    height: 0px;
+    border: none;
+    image: none;
 }

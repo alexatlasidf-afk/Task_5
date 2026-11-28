@@ -93,6 +93,8 @@ class HeatTransfer(QWidget):
         footer_layout.addWidget(about_button)
         main_layout.addLayout(footer_layout)
 
+        self.left_slider.setValue(2000)
+        self.right_slider.setValue(0)
         self.left_slider.valueChanged.connect(self.left_temperature_changed)
         self.right_slider.valueChanged.connect(self.right_temperature_changed)
         self.left_temperature_changed()
@@ -126,18 +128,20 @@ class HeatTransfer(QWidget):
             spinbox.setDecimals(decimals)
             spinbox.setSuffix(suffix)
             spinbox.setReadOnly(is_read_only)
+            spinbox.setValue(default_val)
             spinbox.setObjectName(f"body_{body_id}_{key}_spinbox")
 
+            spinbox.setMinimumHeight(30)
             if is_read_only:
-                spinbox.setStyleSheet("""
-                    QDoubleSpinBox:read-only {
-                        background-color: #e6e6e6;
-                        color: #333333;
-                    }
-                """)
+                spinbox.setStyleSheet("background-color: #e6e6e6; border: 1px solid #505866; border-radius: 5px;")
+                spinbox.lineEdit().setStyleSheet("color: #111111; background-color: #e6e6e6;")
+            else:
+                spinbox.setStyleSheet("background-color: #2b303b; border: 1px solid #4a5260; border-radius: 5px;")
+                spinbox.lineEdit().setStyleSheet("color: #ffffff; background-color: #2b303b;")
 
             self.body_inputs[body_id][key] = spinbox
             layout.addRow(label, spinbox)
+
 
         return layout
 
