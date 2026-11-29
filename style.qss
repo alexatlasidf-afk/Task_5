@@ -159,3 +159,16 @@ QDoubleSpinBox::down-button {
     border: none;
     image: none;
 }
+
+QMessageBox {
+    background-color: #171a21;
+}
+
+QMessageBox QPushButton {
+    min-width: 70px;
+    min-height: 26px;
+    background-color: #252b34;
+    color: #e7eaf0;
+    border: 1px solid #505866;
+    border-radius: 6px;
+}

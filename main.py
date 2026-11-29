@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
     QPushButton,
+    QMessageBox,
 )
 from PySide6.QtCore import Qt , QTimer
 from pathlib import Path
@@ -137,6 +138,7 @@ class HeatTransfer(QWidget):
         self.body2_temp_history = []
         self.body1 = None
         self.body2 = None
+        self.small_delta_temps = 1.0
         self.experiment_time = 0.0
         self.timer = QTimer(self)
         self.timer.setInterval(100)
@@ -185,7 +187,6 @@ class HeatTransfer(QWidget):
 
             self.body_inputs[body_id][key] = spinbox
             layout.addRow(label, spinbox)
-
 
         return layout
 
@@ -248,6 +249,10 @@ class HeatTransfer(QWidget):
 
         self.left_slider.setValue(round(temp_1*10))
         self.right_slider.setValue(round(temp_2*10))
+
+        if abs(temp_1-temp_2) < self.small_delta_temps:
+            self.start_button.setChecked(False)
+            QMessageBox.information(self, "Equilibrium reached", "You have reached equilibrium!")
 
 
         
