@@ -67,13 +67,12 @@ class GraphWindow(QDialog):
 
         time = self.main_window.time_history
         choice = self.body_combo.currentText()
+        existing = self.axes.get_legend_handles_labels()[1]
 
-        if choice == "Body 1" or choice == "Both":
-            self.axes.plot(time, self.main_window.body1_temp_history,
-                           color="red", linewidth=2, label="Body 1")
-        if choice == "Body 2" or choice == "Both":
-            self.axes.plot(time, self.main_window.body2_temp_history,
-                           color="blue", linewidth=2, label="Body 2")
+        if (choice == "Body 1" or choice == "Both") and "Body 1" not in existing:
+            self.axes.plot(time, self.main_window.body1_temp_history,color = "red", linewidth = 2 , label = "Body 1")
+        if (choice == "Body 2" or choice == "Both") and "Body 2" not in existing:
+            self.axes.plot(time, self.main_window.body2_temp_history,color = "blue", linewidth = 2, label = "Body 2")
 
         self.axes.legend()
         self.canvas.draw()
