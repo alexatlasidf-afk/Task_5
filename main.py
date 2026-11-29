@@ -4,14 +4,17 @@ from PySide6.QtWidgets import (
     QFormLayout,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QSlider,
     QVBoxLayout,
     QWidget,
     QPushButton,
 )
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt , QTimer
 from pathlib import Path
 from about import show_about
+from body import Body
+
 
 class HeatTransfer(QWidget):
 
@@ -33,6 +36,28 @@ class HeatTransfer(QWidget):
         blocks_layout.setContentsMargins(0, 0, 0, 0)
         blocks_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
+        conductivity_layout = QVBoxLayout()
+        conductivity_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        conductivity_layout.setSpacing(6)
+
+        conductivity_label = QLabel("Conductivity")
+        conductivity_label.setObjectName("conductivityLabel")
+        conductivity_field = QWidget()
+        conductivity_field.setObjectName("conductivityField")
+        conductivity_field_layout = QHBoxLayout(conductivity_field)
+        conductivity_field_layout.setContentsMargins(8, 0, 8, 0)
+        conductivity_field_layout.setSpacing(6)
+        self.conductivity_input = QLineEdit()
+        self.conductivity_input.setObjectName("conductivityInput")
+        conductivity_unit = QLabel("J/s°C")
+        conductivity_unit.setObjectName("conductivityUnit")
+        conductivity_field_layout.addWidget(self.conductivity_input, 1)
+        conductivity_field_layout.addWidget(conductivity_unit)
+
+        conductivity_layout.addWidget(conductivity_label)
+        conductivity_layout.addWidget(conductivity_field)
+        main_layout.addLayout(conductivity_layout)
+
         self.left_body = QLabel()
         self.right_body = QLabel()
         self.tube = QLabel()
@@ -44,7 +69,6 @@ class HeatTransfer(QWidget):
         self.tube.setObjectName("tube")
         self.left_slider.setObjectName("leftSlider")
         self.right_slider.setObjectName("rightSlider")
-
 
         self.left_slider.setRange(0,2000)
         self.right_slider.setRange(0,2000)
@@ -67,6 +91,7 @@ class HeatTransfer(QWidget):
         action_layout = QVBoxLayout()
         action_layout.setSpacing(10)
         action_layout.setContentsMargins(0, 0, 0, 0)
+        action_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         start_button = QPushButton("Start")
         start_button.setObjectName("startButton")
@@ -74,8 +99,8 @@ class HeatTransfer(QWidget):
         graphs_button.setObjectName("graphsButton")
 
         action_layout.addStretch()
-        action_layout.addWidget(start_button)
-        action_layout.addWidget(graphs_button)
+        action_layout.addWidget(start_button, alignment=Qt.AlignmentFlag.AlignCenter)
+        action_layout.addWidget(graphs_button, alignment=Qt.AlignmentFlag.AlignCenter)
         action_layout.addStretch()
 
         right_properties = self.create_properties(2)
@@ -99,6 +124,10 @@ class HeatTransfer(QWidget):
         self.right_slider.valueChanged.connect(self.right_temperature_changed)
         self.left_temperature_changed()
         self.right_temperature_changed()
+
+
+        self.timer = QTimer(self)
+        self.timer.setInterval(100)
 
     def show_about(self):
         show_about(self)

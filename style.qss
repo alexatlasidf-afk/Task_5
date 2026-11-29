@@ -37,8 +37,8 @@ QLabel#rightBody {
 }
 
 QLabel#tube {
-    min-width: 86px;
-    max-width: 86px;
+    min-width: 150px;
+    max-width: 150px;
     min-height: 24px;
     max-height: 24px;
     background-color: #626b78;
@@ -46,6 +46,40 @@ QLabel#tube {
     border-bottom: 2px solid #414854;
     border-left: none;
     border-right: none;
+}
+
+QLabel#conductivityLabel {
+    color: #e7eaf0;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QWidget#conductivityField {
+    min-width: 250px;
+    max-width: 250px;
+    min-height: 34px;
+    max-height: 34px;
+    background-color: #2b303b;
+    border: 1px solid #4a5260;
+    border-radius: 5px;
+}
+
+QLineEdit#conductivityInput {
+    min-height: 26px;
+    padding: 2px 0;
+    background: transparent;
+    color: #f1f3f6;
+    border: none;
+}
+
+QLineEdit#conductivityInput:focus {
+    border: none;
+}
+
+QLabel#conductivityUnit {
+    color: #ffffff;
+    font-size: 12px;
+    background: transparent;
 }
 
 QLabel {
