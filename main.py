@@ -164,18 +164,18 @@ class HeatTransfer(QWidget):
         self.body_inputs[body_id] = {}
 
         fields = [
-        ("temp", "Temp.", " °C", True, 1, 200.0),
-        ("mass", "Mass", " kg", False, 2, 10.0),
-        ("h_cap", "H. Cap.", " J/kg°C", False, 2, 0.4),
+        ("temp", "Temp.", " °C", True, 1, 200.0, 0.0),
+        ("mass", "Mass", " kg", False, 2, 10.0, 0.01),
+        ("h_cap", "H. Cap.", " J/kg°C", False, 2, 0.4, 0.01),
         ]
 
-        for key, text, suffix, is_read_only, decimals, default_val in fields:
+        for key, text, suffix, is_read_only, decimals, default_val, minimum in fields:
             label = QLabel(text)
             label.setStyleSheet("font-size: 15px; font-weight: bold;")
 
             spinbox = QDoubleSpinBox()
             spinbox.setButtonSymbols(QDoubleSpinBox.ButtonSymbols.NoButtons)
-            spinbox.setRange(0,1000)
+            spinbox.setRange(minimum,1000)
             spinbox.setDecimals(decimals)
             spinbox.setSuffix(suffix)
             spinbox.setReadOnly(is_read_only)
