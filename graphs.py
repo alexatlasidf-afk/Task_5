@@ -3,43 +3,87 @@ from PySide6.QtWidgets import QComboBox, QPushButton,QDialog,QLabel,QHBoxLayout,
 import matplotlib.pyplot as plt
 import numpy as np
 
+from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
+
+
+from PySide6.QtWidgets import (
+    QComboBox,
+    QDialog,
+    QHBoxLayout,
+    QVBoxLayout,
+    QPushButton,
+    QMessageBox,
+)
+import matplotlib.pyplot as plt
+from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg   # הופך גרף של matplotlib ל-widget של Qt
+
+
 class GraphWindow(QDialog):
-     
     def __init__(self, parent=None):
         super().__init__(parent)
         self.main_window = parent
-        self.setWindowTitle("Graphs Window")
-        self.setGeometry(300, 300, 420, 80)
+        self.setWindowTitle("Graphs")
+        self.setGeometry(300, 200, 700, 500)
 
-        layout = QHBoxLayout(self)
+        main_layout = QVBoxLayout(self)
+
+        self.figure, self.axes = plt.subplots(layout="constrained")
+        self.canvas = FigureCanvasQTAgg(self.figure)
+        main_layout.addWidget(self.canvas)
+
+        buttons_layout = QHBoxLayout()
 
         self.body_combo = QComboBox()
-        self.body_combo.addItems(["Body 1", "Body 2"])
+        self.body_combo.addItems(["Body 1", "Body 2", "Both"])
 
         draw_button = QPushButton("Draw")
         clear_button = QPushButton("Clear")
-        export_button = QPushButton("Export to Excel")
+        export_button = QPushButton("Export")
 
         draw_button.clicked.connect(self.draw_graph)
         clear_button.clicked.connect(self.clear_graph)
         export_button.clicked.connect(self.export_to_excel)
 
-        layout.addWidget(self.body_combo)
-        layout.addWidget(draw_button)
-        layout.addWidget(clear_button)
-        layout.addWidget(export_button)
+        buttons_layout.addWidget(self.body_combo)
+        buttons_layout.addWidget(draw_button)
+        buttons_layout.addWidget(clear_button)
+        buttons_layout.addWidget(export_button)
+        main_layout.addLayout(buttons_layout)
 
+        self.set_axes_labels()
+
+    def set_axes_labels(self):
+        self.axes.set_xlabel("Time [s]")
+        self.axes.set_ylabel("Temperature [°C]")
 
     def draw_graph(self):
-        pass
+        if len(self.main_window.time_history) ==0:
+            QMessageBox.warning(self, "No data", "Run the simulation first!")
+
+            return
+
+        time = self.main_window.time_history
+        choice = self.body_combo.currentText()
+
+        if choice == "Body 1" or choice == "Both":
+            self.axes.plot(time, self.main_window.body1_temp_history,
+                           color="red", linewidth=2, label="Body 1")
+        if choice == "Body 2" or choice == "Both":
+            self.axes.plot(time, self.main_window.body2_temp_history,
+                           color="blue", linewidth=2, label="Body 2")
+
+        self.axes.legend()
+        self.canvas.draw()
 
     def clear_graph(self):
-        pass
+        self.axes.clear()
+        self.set_axes_labels()
+        self.canvas.draw()
+
 
     def export_to_excel(self):
         pass
 
-
 def show_graphs(parent=None):
     dialog = GraphWindow(parent)
-    dialog.show() 
+    dialog.show()

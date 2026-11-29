@@ -15,6 +15,7 @@ from PySide6.QtCore import Qt , QTimer
 from pathlib import Path
 from about import show_about
 from body import Body
+from graphs import show_graphs
 
 
 class HeatTransfer(QWidget):
@@ -106,6 +107,7 @@ class HeatTransfer(QWidget):
 
         graphs_button = QPushButton("Graphs")
         graphs_button.setObjectName("graphsButton")
+        graphs_button.clicked.connect(self.show_graphs)
 
         action_layout.addStretch()
         action_layout.addWidget(self.start_button, alignment=Qt.AlignmentFlag.AlignCenter)
@@ -148,6 +150,9 @@ class HeatTransfer(QWidget):
 
     def show_about(self):
         show_about(self)
+
+    def show_graphs(self):
+        show_graphs(self)
 
     def create_properties(self,body_id: float=0.0):
         layout = QFormLayout()
