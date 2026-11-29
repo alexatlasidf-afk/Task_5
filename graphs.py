@@ -5,6 +5,9 @@ import numpy as np
 
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 
+import os
+import csv
+from pathlib import Path
 
 from PySide6.QtWidgets import (
     QComboBox,
@@ -76,11 +79,30 @@ class GraphWindow(QDialog):
         self.canvas.draw()
 
     def clear_graph(self):
-        pass
 
+        self.axes.clear()
+        self.set_axes_labels()
+        self.canvas.draw()
 
     def export_to_excel(self):
-        pass
+        if len(self.main_window.time_history) ==0:
+            QMessageBox.warning(self, "No data", "Run the simulation first.")
+            return
+
+        file_path = Path(__file__).with_name("simulation_data.csv")
+
+        with open(file_path,"w",newline= "") as file:
+            writer = csv.writer(file)
+            writer.writerow(["Time [sec]","Temperature 1 [Celsius]", "Temperature 2 [Celsius]"])
+
+            for i in range(len(self.main_window.time_history)):
+                writer.writerow([
+                    round(self.main_window.time_history[i], 2),
+                    round(self.main_window.body1_temp_history[i], 2),
+                    round(self.main_window.body2_temp_history[i], 2),
+                ])
+
+        os.system(f'start excel "{file_path}" ')
 
 def show_graphs(parent=None):
     dialog = GraphWindow(parent)
