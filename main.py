@@ -47,8 +47,13 @@ class HeatTransfer(QWidget):
         conductivity_field_layout = QHBoxLayout(conductivity_field)
         conductivity_field_layout.setContentsMargins(8, 0, 8, 0)
         conductivity_field_layout.setSpacing(6)
-        self.conductivity_input = QLineEdit()
+        self.conductivity_input = QDoubleSpinBox()
         self.conductivity_input.setObjectName("conductivityInput")
+        self.conductivity_input.setButtonSymbols(QDoubleSpinBox.ButtonSymbols.NoButtons)
+        self.conductivity_input.setRange(0.01, 10)
+        self.conductivity_input.setDecimals(2)
+        self.conductivity_input.setValue(1.0)
+
         conductivity_unit = QLabel("J/s°C")
         conductivity_unit.setObjectName("conductivityUnit")
         conductivity_field_layout.addWidget(self.conductivity_input, 1)
@@ -93,13 +98,16 @@ class HeatTransfer(QWidget):
         action_layout.setContentsMargins(0, 0, 0, 0)
         action_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        start_button = QPushButton("Start")
-        start_button.setObjectName("startButton")
+        self.start_button = QPushButton("Start")
+        self.start_button.setObjectName("startButton")
+        self.start_button.setCheckable(True)
+        self.start_button.toggled.connect(self.start_stop_button)
+
         graphs_button = QPushButton("Graphs")
         graphs_button.setObjectName("graphsButton")
 
         action_layout.addStretch()
-        action_layout.addWidget(start_button, alignment=Qt.AlignmentFlag.AlignCenter)
+        action_layout.addWidget(self.start_button, alignment=Qt.AlignmentFlag.AlignCenter)
         action_layout.addWidget(graphs_button, alignment=Qt.AlignmentFlag.AlignCenter)
         action_layout.addStretch()
 
@@ -125,9 +133,16 @@ class HeatTransfer(QWidget):
         self.left_temperature_changed()
         self.right_temperature_changed()
 
-
+        self.body1_temp_history = []
+        self.body2_temp_history = []
+        self.body1 = None
+        self.body2 = None
+        self.experiment_time = 0.0
         self.timer = QTimer(self)
         self.timer.setInterval(100)
+        self.dt = self.timer.interval()/1000
+        self.time_history = []
+        self.timer.timeout.connect(self.timer_func)
 
     def show_about(self):
         show_about(self)
@@ -186,12 +201,57 @@ class HeatTransfer(QWidget):
         red_value = int((temp/200)*255)
         self.right_body.setStyleSheet(f"background-color: rgb({red_value},0,0);")
              
-    def start_stop_button(self):
-            
-            pass
+    def start_stop_button(self, is_running: bool):
+        if is_running:
+            left = self.body_inputs[1]
+            right = self.body_inputs[2]
 
-    def timer(self):
-            pass
+            self.body1 = Body(left["mass"].value(), left["h_cap"].value(), left["temp"].value())
+            self.body2 = Body(right["mass"].value(), right["h_cap"].value(), right["temp"].value())
+
+            self.experiment_time = 0.0
+            self.time_history =[0.0]
+            self.body1_temp_history = [self.body1.temperature]
+            self.body2_temp_history = [self.body2.temperature]
+
+            self.set_inputs_enabled(False)
+            self.start_button.setText("Stop")
+            self.timer.start()
+
+        else:
+            self.timer.stop()
+            self.start_button.setText("Start")
+            self.set_inputs_enabled(True)
+
+    def set_inputs_enabled(self, enabled: bool):
+        self.left_slider.setEnabled(enabled)
+        self.right_slider.setEnabled(enabled)
+        for body in (1, 2):
+            self.body_inputs[body]["mass"].setReadOnly(not enabled)   
+            self.body_inputs[body]["h_cap"].setReadOnly(not enabled)
+        self.conductivity_input.setReadOnly(not enabled)
+            
+    def timer_func(self):
+        self.conductivity = float(self.conductivity_input.value())
+        i_1 = self.conductivity * (self.body2.temperature - self.body1.temperature)
+        i_2 = self.conductivity * (self.body1.temperature - self.body2.temperature)
+        dheat_1 = i_1 * self.dt
+        dheat_2 = i_2 * self.dt
+
+        temp_1 = self.body1.add_heat(dheat_1)
+        temp_2 = self.body2.add_heat(dheat_2)
+
+        self.experiment_time += self.dt
+        self.body1_temp_history.append(temp_1)
+        self.body2_temp_history.append(temp_2)
+        self.time_history.append(self.experiment_time)
+
+        self.left_slider.setValue(round(temp_1*10))
+        self.right_slider.setValue(round(temp_2*10))
+
+
+
+
  
 
 

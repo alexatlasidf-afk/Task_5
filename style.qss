@@ -64,15 +64,17 @@ QWidget#conductivityField {
     border-radius: 5px;
 }
 
-QLineEdit#conductivityInput {
+QDoubleSpinBox#conductivityInput {
     min-height: 26px;
+    min-width: 0px;
+    max-width: 250px;
     padding: 2px 0;
     background: transparent;
     color: #f1f3f6;
     border: none;
 }
 
-QLineEdit#conductivityInput:focus {
+QDoubleSpinBox#conductivityInput:focus {
     border: none;
 }
 
