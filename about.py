@@ -1,63 +1,46 @@
-from PySide6.QtWidgets import (
-    QDialog,
-    QLabel,
-    QDialogButtonBox,
-    QVBoxLayout,
-)
+from PySide6.QtWidgets import QApplication, QWidget, QPushButton, QSpinBox, QLineEdit, QLabel
+
+from PySide6.QtGui import QPixmap
+
+from PySide6.QtCore import Qt  
+
+from PySide6.QtCore import QUrl
+
+from PySide6.QtGui import QDesktopServices
+
+class AboutWindow(QWidget):
+
+    def __init__(self):
+        super().__init__() 
+
+        self.setWindowTitle("About Window")
+        self.setGeometry(500,100,380,500)
+        self.setStyleSheet("background-color: white; ")
+
+        self.name = QLabel("ALEX ATLAS\n26\nAlex.Atlas@s.afeka.ac.il", self)
+        self.name.setGeometry(20,20,300,100)
+        self.name.setStyleSheet("background-color: green; border: 3px solid black; color: black;font-size: 15px; font-weight: bold ")
+        self.name.setAlignment(Qt.AlignCenter)
+        
+        self.my_pic = QLabel(self)
+        self.my_pic.setGeometry(20,120,300,300)
 
 
-class AboutDialog(QDialog):
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.setWindowTitle("About")
-        self.setGeometry(300, 300, 320, 170)
-        self.setStyleSheet(
-            """
-            QDialog {
-                background-color: #171a21;
-                border: 1px solid #303640;
-            }
-            QLabel {
-                color: #e7eaf0;
-                background: transparent;
-            }
-            QLabel:first {
-                font-size: 18px;
-                font-weight: bold;
-            }
-            QDialogButtonBox QPushButton {
-                min-width: 72px;
-                min-height: 28px;
-                background-color: #252b34;
-                color: #e7eaf0;
-                border: 1px solid #505866;
-                border-radius: 6px;
-            }
-            QDialogButtonBox QPushButton:hover {
-                background-color: #343b46;
-            }
-            """
-        )
+        image = QPixmap("SHREK.webp").scaled(300,300)
+        self.my_pic.setPixmap(image)
 
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(25, 20, 25, 15)
-        layout.setSpacing(12)
+        self.link_button = QPushButton('My Link',self)
+        self.link_button.setGeometry(100,450,150,30)
+        self.link_button.setStyleSheet("background-color: red; color: white; border: 3px solid white; font-size: 13px; font-weight: bold")
 
-        title = QLabel("HeatTransfer")
+        self.link_button.clicked.connect(self.open_link)
 
-        description = QLabel(
-            "A visual heat-transfer model with two connected bodies."
-        )
-        description.setWordWrap(True)
-
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
-        buttons.accepted.connect(self.accept)
-
-        layout.addWidget(title)
-        layout.addWidget(description)
-        layout.addWidget(buttons)
+    def open_link(self):
+        QDesktopServices.openUrl(QUrl("https://www.linkedin.com/in/alex-atlas-09292344b/"))
 
 
-def show_about(parent=None):
-    dialog = AboutDialog(parent)
-    dialog.exec()
+if __name__== "__main__":
+    app = QApplication()
+    window = AboutWindow()
+    window.show()
+    app.exec()

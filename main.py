@@ -13,7 +13,8 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt , QTimer
 from pathlib import Path
-from about import show_about
+from About import AboutWindow
+#from about import show_about
 from body import Body
 from graphs import show_graphs
 
@@ -125,7 +126,8 @@ class HeatTransfer(QWidget):
         footer_layout.addStretch()
         about_button = QPushButton("About")
         about_button.setObjectName("aboutButton")
-        about_button.clicked.connect(self.show_about)
+        self.about_window = AboutWindow()
+        about_button.clicked.connect(self.about_window_show)
         footer_layout.addWidget(about_button)
         main_layout.addLayout(footer_layout)
 
@@ -148,8 +150,8 @@ class HeatTransfer(QWidget):
         self.time_history = []
         self.timer.timeout.connect(self.timer_func)
 
-    def show_about(self):
-        show_about(self)
+    def about_window_show(self):
+        self.about_window.show()
 
     def show_graphs(self):
         show_graphs(self)
