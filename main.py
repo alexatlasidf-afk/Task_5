@@ -250,11 +250,6 @@ class HeatTransfer(QWidget):
         self.right_slider.setValue(round(temp_2*10))
 
 
-
-
- 
-
-
         
 if __name__ == "__main__":
     app = QApplication([])
