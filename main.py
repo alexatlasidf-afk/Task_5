@@ -14,7 +14,6 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt , QTimer
 from pathlib import Path
 from About import AboutWindow
-#from about import show_about
 from body import Body
 from graphs import show_graphs
 
