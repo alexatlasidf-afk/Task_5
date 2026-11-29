@@ -76,9 +76,7 @@ class GraphWindow(QDialog):
         self.canvas.draw()
 
     def clear_graph(self):
-        self.axes.clear()
-        self.set_axes_labels()
-        self.canvas.draw()
+        pass
 
 
     def export_to_excel(self):
