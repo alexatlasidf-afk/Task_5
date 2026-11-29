@@ -17,7 +17,6 @@ from About import AboutWindow
 from body import Body
 from graphs import show_graphs
 
-
 class HeatTransfer(QWidget):
 
     def __init__(self):

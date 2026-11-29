@@ -8,6 +8,9 @@ from PySide6.QtCore import QUrl
 
 from PySide6.QtGui import QDesktopServices
 
+from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
+from pathlib import Path
+
 class AboutWindow(QWidget):
 
     def __init__(self):
@@ -34,9 +37,26 @@ class AboutWindow(QWidget):
 
         self.link_button.clicked.connect(self.open_link)
 
+        self.audio_output = QAudioOutput(self)
+        self.audio_output.setVolume(0.5)
+        self.player = QMediaPlayer(self)
+        self.player.setAudioOutput(self.audio_output)
+        sound_path = Path(__file__).with_name("Sound Effect.mp3")
+        self.player.setSource(QUrl.fromLocalFile(str(sound_path)))
+
+
     def open_link(self):
         QDesktopServices.openUrl(QUrl("https://github.com/alexatlasidf-afk"))
 
+
+    def showEvent(self, event):
+        self.player.setPosition(0)
+        self.player.play()
+        super().showEvent(event)
+    
+    def closeEvent(self, event):
+        self.player.stop()
+        event.accept()
 
 if __name__== "__main__":
     app = QApplication()
